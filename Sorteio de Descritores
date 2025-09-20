@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sorteio de Descritores</title>
+</head>
+<body>
+    <h1>Sorteio de Descritores</h1>
+
+    <textarea id="lista" rows="10" cols="50" placeholder="Digite seus descritores, um por linha"></textarea><br><br>
+    <button onclick="sortear()">Sortear 3 descritores</button>
+
+    <h2>Resultado:</h2>
+    <ul id="resultado"></ul>
+
+    <script>
+        function sortear() {
+            let descritores = document.getElementById("lista").value.split("\n").filter(d => d.trim() !== "");
+            if(descritores.length === 0){
+                alert("Digite pelo menos um descritor!");
+                return;
+            }
+
+            let numSorteio = Math.min(3, descritores.length);
+            let sorteio = [];
+
+            while(sorteio.length < numSorteio){
+                let index = Math.floor(Math.random() * descritores.length);
+                if(!sorteio.includes(descritores[index])){
+                    sorteio.push(descritores[index]);
+                }
+            }
+
+            let resultado = document.getElementById("resultado");
+            resultado.innerHTML = "";
+            sorteio.forEach(d => {
+                let li = document.createElement("li");
+                li.textContent = d;
+                resultado.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
